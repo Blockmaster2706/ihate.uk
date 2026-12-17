@@ -12,7 +12,10 @@ ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     PORT=3000
 WORKDIR /app
-RUN groupadd --gid 10001 nextjs \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends wget \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 nextjs \
     && useradd --uid 10001 --gid nextjs --create-home nextjs \
     && install -d -o nextjs -g nextjs .next/cache
 
